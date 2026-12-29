@@ -70,8 +70,8 @@ html.cc #cur{display:block}
 @media(max-width:420px){.logo{font-size:1rem;gap:.55rem}.logo small{letter-spacing:.16em}#lang{padding:.45em .85em}}
 @media(min-width:900px){
 #top{padding:calc(.8rem + env(safe-area-inset-top)) var(--pad) .8rem;gap:1rem}
-#top nav{position:static;display:flex;flex-direction:row;flex-wrap:nowrap;gap:.5rem;margin-left:auto;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;box-shadow:none;font-size:.8rem;animation:none}
-#top nav a{display:inline-block;padding:.4rem 0;border-bottom:0;font-size:.72rem;opacity:.82;white-space:nowrap}
+#top nav{position:static;display:flex;flex-direction:row;flex-wrap:nowrap;gap:.35rem;margin-left:auto;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;box-shadow:none;font-size:.8rem;letter-spacing:.08em;animation:none}
+#top nav a{display:inline-block;padding:.4rem 0;border-bottom:0;font-size:.66rem;opacity:.82;white-space:nowrap}
 #top nav a::after{content:none}
 #top .acts{margin-left:0}
 .burger{display:none}}
@@ -311,6 +311,49 @@ body{background:#fff;color:#111;padding:0}
 .big{font:400 clamp(1.7rem,5.4vw,4rem)/1 var(--disp);letter-spacing:.03em;border-bottom:2px solid var(--gold);padding-bottom:.15em;text-decoration:none;word-break:break-all}
 .foot{width:100%;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;border-top:1px solid var(--line);padding-top:1.6rem;margin-top:5vh;color:var(--mute);font-size:.85rem;text-align:left}
 .foot a{color:var(--gold2);text-decoration:none;font-weight:800}
+
+/* ---- feedback: stars, score /10, comments ---- */
+.fb-grid{display:grid;gap:3rem}
+@media(min-width:900px){.fb-grid{grid-template-columns:7fr 5fr;gap:5vw;align-items:start}}
+.fb-form{border:1px solid rgba(201,168,106,.3);border-radius:3px;background:var(--gold-grad-soft);padding:clamp(1.4rem,3.5vw,2.4rem);display:grid;gap:1.6rem}
+.fb-field{border:0;padding:0;display:grid;gap:.7rem;min-width:0}
+.fb-field legend,.fb-field>label{font-size:.72rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2)}
+.fb-stars{display:flex;flex-wrap:wrap;gap:.35rem}
+.fb-star{font-size:2.6rem;line-height:1;padding:.35rem .45rem;min-width:52px;min-height:52px;text-align:center;color:rgba(201,168,106,.28);transition:color .25s var(--ease),transform .25s var(--ease)}
+.fb-star.on{color:var(--gold2);text-shadow:0 0 18px rgba(201,168,106,.55)}
+.fb-star:hover{transform:translateY(-3px)}
+.fb-score-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.fb-score-row input[type=range]{flex:1 1 160px;min-width:0;-webkit-appearance:none;appearance:none;height:2px;background:linear-gradient(90deg,var(--gold),rgba(201,168,106,.25));border-radius:99px;outline-offset:6px}
+.fb-score-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--gold-grad);border:2px solid #171106;box-shadow:0 0 14px rgba(201,168,106,.6);cursor:pointer}
+.fb-score-row input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#dcc084;border:2px solid #171106;cursor:pointer}
+.fb-form input[type=text],.fb-form input[type=number],.fb-form textarea{width:100%;background:rgba(255,248,232,.04);border:1px solid var(--line);border-radius:3px;color:var(--ink);font:inherit;padding:.85rem 1rem}
+.fb-form textarea{resize:vertical;min-height:6.5rem}
+.fb-form input:focus,.fb-form textarea:focus{border-color:var(--gold);outline:2px solid rgba(220,192,132,.35);outline-offset:1px}
+.fb-form input[type=number]{width:5.2rem;flex:none;text-align:center;font:400 1.5rem var(--disp);padding:.45rem .4rem}
+.fb-score-big{font:400 3rem/1 var(--disp);color:var(--gold2);white-space:nowrap}
+.fb-score-big small{font-size:1.3rem;color:var(--mute)}
+.fb-submit{justify-self:start;text-align:center}
+.fb-err{color:#f0b4a6;font-weight:700}
+.fb-success{border:1px solid rgba(201,168,106,.45);background:rgba(201,168,106,.1);padding:1.1rem 1.2rem;display:grid;gap:.9rem;justify-items:start}
+.fb-success[hidden],.fb-err[hidden]{display:none}
+.fb-note{color:var(--mute);font-size:.9rem;line-height:1.7}
+.fb-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(201,168,106,.2);background:var(--gold-grad-soft);border-radius:3px;overflow:hidden;margin-bottom:1.2rem}
+.fb-stats>div{padding:1.2rem 1rem;border:.5px solid var(--line)}
+.fb-stats b{display:block;font:400 clamp(2.2rem,5vw,3.4rem)/1 var(--disp);background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fb-stats span{color:var(--mute);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.fb-avgstars{position:relative;display:inline-block;font-size:1.9rem;letter-spacing:.22em;line-height:1;margin-bottom:2rem;color:rgba(201,168,106,.25)}
+.fb-avgstars i{position:absolute;left:0;top:0;width:0;overflow:hidden;white-space:nowrap;font-style:normal;color:var(--gold2);text-shadow:0 0 16px rgba(201,168,106,.5);transition:width .8s var(--ease)}
+.fb-empty{font:italic 600 1.3rem/1.45 var(--serif);color:var(--gold2)}
+.fb-list{list-style:none}
+.fb-list li{padding:1.3rem 0;border-top:1px solid transparent;border-image:var(--hair) 1}
+.fb-list li:first-child{border-top:0;padding-top:.2rem}
+.fb-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .9rem}
+.fb-meta b{font:400 1.45rem var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.fb-meta .fb-st{color:var(--gold2);letter-spacing:.14em}
+.fb-meta .fb-sc{border:1px solid rgba(201,168,106,.45);border-radius:99px;padding:.12em .75em;font-size:.78rem;font-weight:800;color:var(--gold2)}
+.fb-meta time{color:var(--mute);font-size:.82rem;margin-left:auto}
+.fb-list p{color:var(--mute);line-height:1.75;margin-top:.45rem;overflow-wrap:break-word}
+@media(prefers-reduced-motion:reduce){.fb-star,.fb-avgstars i{transition:none}.fb-star:hover{transform:none}}
 #modal,#lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:4vw}
 #modal.on,#lb.on{display:flex}
 .mbg{position:absolute;inset:0;background:rgba(5,4,3,.94)}
@@ -421,7 +464,7 @@ em{letter-spacing:.008em}
 <div id="cur" aria-hidden="true"><i></i><b></b><u></u></div>
 <header id="top">
 <a href="#hero" class="logo mag" data-cursor="Top"><b>AO</b><span>ADIMAN OULAÏ<small>MEDIA · DESIGN · STORY</small></span></a>
-<nav id="mainnav" aria-label="Main"><a href="#work" data-i18n="n1">Work</a><a href="#offer" data-i18n="n2">Services</a><a href="#process" data-i18n="n3">Process</a><a href="#about" data-i18n="n4">About</a><a href="#resume" data-i18n="n7">Résumé</a><a href="#life" data-i18n="n8">Life</a><a href="#shoots" data-i18n="n9">Shoots</a><a href="#gallery" data-i18n="n5">Gallery</a><a href="#goals" data-i18n="n10">Goals</a><a href="#contact" data-i18n="n6">Contact</a></nav>
+<nav id="mainnav" aria-label="Main"><a href="#work" data-i18n="n1">Work</a><a href="#offer" data-i18n="n2">Services</a><a href="#process" data-i18n="n3">Process</a><a href="#about" data-i18n="n4">About</a><a href="#resume" data-i18n="n7">Résumé</a><a href="#life" data-i18n="n8">Life</a><a href="#shoots" data-i18n="n9">Shoots</a><a href="#gallery" data-i18n="n5">Gallery</a><a href="#goals" data-i18n="n10">Goals</a><a href="#feedback" data-i18n="n11">Feedback</a><a href="#contact" data-i18n="n6">Contact</a></nav>
 <div class="acts"><a class="cta-top mag" href="#contact" data-i18n="ctaTop">Start a project</a><button id="lang" class="mag" type="button" aria-label="Passer en français">FR</button><button id="burger" class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><i></i><i></i></button></div>
 </header>
 <main>
@@ -652,6 +695,51 @@ em{letter-spacing:.008em}
 <div class="btns"><a class="btn solid mag" href="#contact" data-i18n="goBtn">Start the conversation</a><a class="btn mag" href="https://www.instagram.com/dkstacko_/" target="_blank" rel="noopener">Instagram @dkstacko_ ↗</a></div>
 </div>
 </section>
+
+<section id="feedback" class="sec">
+<div class="sec-head"><div><p class="eyebrow" data-i18n="fbE">10 — Feedback</p><h2 class="split" data-i18n="fb">Rate the <em>portfolio</em></h2></div>
+<p data-i18n="fbP">Seen the work? Leave your stars, a score out of 10, and a lil comment. I read every one — send it by email so it reaches me.</p></div>
+<div class="fb-grid">
+<form id="fbForm" class="fb-form" novalidate>
+<fieldset class="fb-field"><legend data-i18n="fbStars">Your stars</legend>
+<div class="fb-stars" id="fbStars" role="group" aria-label="Star rating">
+<button class="fb-star" type="button" data-star="1" aria-pressed="false" aria-label="1 star">★</button>
+<button class="fb-star" type="button" data-star="2" aria-pressed="false" aria-label="2 stars">★</button>
+<button class="fb-star" type="button" data-star="3" aria-pressed="false" aria-label="3 stars">★</button>
+<button class="fb-star" type="button" data-star="4" aria-pressed="false" aria-label="4 stars">★</button>
+<button class="fb-star" type="button" data-star="5" aria-pressed="false" aria-label="5 stars">★</button>
+</div></fieldset>
+<div class="fb-field"><label for="fbScore" data-i18n="fbScore">Your score out of 10</label>
+<div class="fb-score-row">
+<input type="range" id="fbScore" min="0" max="10" step="1" value="10" aria-label="Score out of 10 slider">
+<input type="number" id="fbScoreNum" min="0" max="10" step="1" value="10" aria-label="Score out of 10">
+<span class="fb-score-big"><b id="fbScoreBig">10</b> <small>/ 10</small></span>
+</div></div>
+<div class="fb-field"><label for="fbName" data-i18n="fbName">Your name (optional)</label>
+<input type="text" id="fbName" maxlength="60" autocomplete="name" data-i18n-ph="fbNamePh" placeholder="e.g. Alex"></div>
+<div class="fb-field"><label for="fbComment" data-i18n="fbComment">A lil comment</label>
+<textarea id="fbComment" rows="4" maxlength="500" data-i18n-ph="fbCommentPh" placeholder="What did you like? What should I improve?"></textarea></div>
+<p class="fb-err" id="fbErr" role="alert" hidden></p>
+<button class="btn solid fb-submit" type="submit" data-i18n="fbSubmit">Leave my feedback</button>
+<div class="fb-success" id="fbSuccess" hidden aria-live="polite">
+<p data-i18n="fbThanks">Thanks for the love! Now send it so Adiman receives it:</p>
+<a class="btn solid" id="fbMail" href="mailto:oulaiadimandjou@gmail.com"><span data-i18n="fbEmail">Email it to Adiman ↗</span></a>
+</div>
+<p class="fb-note" data-i18n="fbNote">Your rating and comment appear here on this device during your visit. Tap “Email it to Adiman” after posting so he actually receives yours.</p>
+</form>
+<div class="fb-side">
+<div class="fb-stats">
+<div><b id="fbAvgStars">—</b><span data-i18n="fbAvgStarsL">Average stars</span></div>
+<div><b id="fbAvgScore">—</b><span data-i18n="fbAvgScoreL">Average / 10</span></div>
+<div><b id="fbCount">0</b><span data-i18n="fbCountL">Ratings here</span></div>
+</div>
+<div class="fb-avgstars" aria-hidden="true">★★★★★<i id="fbAvgFill">★★★★★</i></div>
+<h3 class="r-h" data-i18n="fbRecent">Recent comments</h3>
+<p class="fb-empty" id="fbEmpty" data-i18n="fbEmpty">Be the first to leave feedback — your stars and comment will appear here.</p>
+<ul class="fb-list" id="fbList"></ul>
+</div>
+</div>
+</section>
 </main>
 
 <footer id="contact">
@@ -682,7 +770,7 @@ var G=window.gsap&&window.ScrollTrigger?window.gsap:null;
 if(G){G.registerPlugin(window.ScrollTrigger);window.ScrollTrigger.config({ignoreMobileResize:true});}
 
 var T={
-en:{n1:'Work',n2:'Services',n3:'Process',n4:'About',n5:'Gallery',n6:'Contact',n7:'Résumé',n8:'Life',n9:'Shoots',n10:'Goals',ctaTop:'Start a project',open:'Open to projects & collaborations',kick:'Ottawa, Canada',kick2:'Carleton University · Class of 2029',tag:'Interfaces & stories, made to be remembered.',hp:"I'm Adiman Djou Oulai, a Media Production and Design (MPAD) student passionate about user-centered interfaces and engaging visual experiences — across web, video and interactive storytelling, in English and French.",b1:'View selected work',b2:'Start a conversation',sc:'Scroll',
+en:{n1:'Work',n2:'Services',n3:'Process',n4:'About',n5:'Gallery',n6:'Contact',n7:'Résumé',n8:'Life',n9:'Shoots',n10:'Goals',n11:'Feedback',ctaTop:'Start a project',open:'Open to projects & collaborations',kick:'Ottawa, Canada',kick2:'Carleton University · Class of 2029',tag:'Interfaces & stories, made to be remembered.',hp:"I'm Adiman Djou Oulai, a Media Production and Design (MPAD) student passionate about user-centered interfaces and engaging visual experiences — across web, video and interactive storytelling, in English and French.",b1:'View selected work',b2:'Start a conversation',sc:'Scroll',
 wkE:'01 — Selected work',wk:'The <em>work</em>',wkP:'Five real achievements from my MPAD journey and beyond — four live, completed or published, plus my own game growing chapter by chapter. Open a case to see what it is and where it stands.',openCase:'Open case ↗',watch:'Watch film ▶',watchAnim:'Watch animation ▶',c0s:'Horror short film · 5 min 27 s',c0p:'A horror short I co-created with classmates: two students study in an empty Carleton classroom, argue through the tunnels — then she reappears with clown face paint, and the nightmare loops. Directed, written and produced with Praise Oladapo-Ayeni and Emilie Megan Kazadi. Watch it in full.',tFilm:'Short film',tDir:'Directing',tWrite:'Writing',live:'Live',done:'Completed',pub:'Published',dev:'In development',
 c1s:'UI/UX for meeting people on campus',c1p:'A one-page web app helping first-year students find events and meet people — designed from heuristic evaluation, tested with real classmates, rebuilt from their feedback, and audited for accessibility. Live on Netlify.',
 c2s:'Animation film · 2 min 56 s + stop-motion clip',c2p:'A team animation project built with the Yari Collective — small conversations that turned into real memories, teamwork and a finished film. Watch the hand-drawn animation inside, plus a stop-motion clip I made in the animation sessions.',
@@ -736,10 +824,10 @@ go4k:'Chapter 04 · Own it',go4:'Toward my own creative studio',go4t:'The busine
 go5k:'Chapter 05 · Study',go5:'MPAD progress toward 2029',go5t:'Keep progressing through Media Production and Design at Carleton, on the road to the Class of 2029 — and treat every course project as a portfolio piece. Keep the French sharp, too: DELF passed, both languages used daily, a real advantage in Ottawa.',go5g:'Carleton MPAD · Class of 2029 · Bilingual',
 go6k:'Chapter 06 · Live',go6:'Football, explorer, nature',go6t:'Keep the man in shape, not just the résumé: chase the football dream in whatever form it takes, explore new places the way I’ve explored new cities, and let nature reset my head. Drums, discipline, heart — still asking how men should be living, and living the answer.',go6g:'Football dream · Explorer · Nature · Drums',
 goQ:'“Still a student. Still building. But now, building with direction.”',goEnd:'Building something in 2027 — a brand, a film, an interface, a shoot? If it needs a bilingual creative who works in front of and behind the camera, let’s talk.',goBtn:'Start the conversation',
-ctE:'10 — Contact',ct:"Let's create <em>something unforgettable</em>",ctt:"A project, a collaboration, an internship, or just an idea you can't shake — my inbox is open, in English or French.",emailMe:'Email me ↗',foot:'Ottawa · EN / FR',top:'Back to top ↑',close:'Close',visit:'Visit live site ↗',play:'Play on itch.io ↗',
+fbE:'10 — Feedback',fb:'Rate the <em>portfolio</em>',fbP:'Seen the work? Leave your stars, a score out of 10, and a lil comment. I read every one — send it by email so it reaches me.',fbStars:'Your stars',fbScore:'Your score out of 10',fbName:'Your name (optional)',fbNamePh:'e.g. Alex',fbComment:'A lil comment',fbCommentPh:'What did you like? What should I improve?',fbSubmit:'Leave my feedback',fbAvgStarsL:'Average stars',fbAvgScoreL:'Average / 10',fbCountL:'Ratings here',fbRecent:'Recent comments',fbEmpty:'Be the first to leave feedback — your stars and comment will appear here.',fbNote:'Your rating and comment appear here on this device during your visit. Tap “Email it to Adiman” after posting so he actually receives yours.',fbThanks:'Thanks for the love! Now send it so Adiman receives it:',fbEmail:'Email it to Adiman ↗',fbErr:'Pick your stars first — tap 1 to 5.',fbAnon:'Anonymous',ctE:'11 — Contact',ct:"Let's create <em>something unforgettable</em>",ctt:"A project, a collaboration, an internship, or just an idea you can't shake — my inbox is open, in English or French.",emailMe:'Email me ↗',foot:'Ottawa · EN / FR',top:'Back to top ↑',close:'Close',visit:'Visit live site ↗',play:'Play on itch.io ↗',
 mq:['UI/UX design','Visual communication','Video production','Interactive storytelling','HTML/CSS','JavaScript','Python','EN / FR'],
 cur:{Open:'Open',View:'View',Mail:'Mail',Top:'Top',Watch:'Watch',Follow:'Follow'}},
-fr:{n1:'Projets',n2:'Services',n3:'Méthode',n4:'À propos',n5:'Galerie',n6:'Contact',n7:'CV',n8:'Vie',n9:'Séances',n10:'Objectifs',ctaTop:'Démarrer un projet',open:'Ouvert aux projets et collaborations',kick:'Ottawa, Canada',kick2:'Université Carleton · Promotion 2029',tag:'Des interfaces et des histoires qu’on n’oublie pas.',hp:'Je suis Adiman Djou Oulai, étudiant en Media Production and Design (MPAD), passionné par les interfaces centrées sur l’utilisateur et les expériences visuelles engageantes — web, vidéo et récit interactif, en anglais et en français.',b1:'Voir mes projets',b2:'Démarrer une conversation',sc:'Défiler',
+fr:{n1:'Projets',n2:'Services',n3:'Méthode',n4:'À propos',n5:'Galerie',n6:'Contact',n7:'CV',n8:'Vie',n9:'Séances',n10:'Objectifs',n11:'Avis',ctaTop:'Démarrer un projet',open:'Ouvert aux projets et collaborations',kick:'Ottawa, Canada',kick2:'Université Carleton · Promotion 2029',tag:'Des interfaces et des histoires qu’on n’oublie pas.',hp:'Je suis Adiman Djou Oulai, étudiant en Media Production and Design (MPAD), passionné par les interfaces centrées sur l’utilisateur et les expériences visuelles engageantes — web, vidéo et récit interactif, en anglais et en français.',b1:'Voir mes projets',b2:'Démarrer une conversation',sc:'Défiler',
 wkE:'01 — Projets choisis',wk:'Les <em>projets</em>',wkP:'Cinq réalisations réelles de mon parcours MPAD et au-delà — quatre en ligne, terminées ou publiées, plus mon propre jeu qui grandit chapitre par chapitre. Ouvrez un cas pour voir ce que c’est et où il en est.',openCase:'Ouvrir le cas ↗',watch:'Regarder le film ▶',watchAnim:'Regarder l’animation ▶',c0s:'Court métrage d’horreur · 5 min 27 s',c0p:'Un court métrage d’horreur co-créé avec des camarades de classe : deux étudiants travaillent dans une salle vide de Carleton, se disputent dans les tunnels — puis elle réapparaît maquillée en clown, et le cauchemar boucle. Réalisé, écrit et produit avec Praise Oladapo-Ayeni et Emilie Megan Kazadi. À regarder en entier.',tFilm:'Court métrage',tDir:'Réalisation',tWrite:'Écriture',live:'En ligne',done:'Terminé',pub:'Publié',dev:'En développement',
 c1s:'UI/UX pour rencontrer du monde sur le campus',c1p:'Une application web d’une page qui aide les étudiants de première année à trouver des événements et rencontrer des gens — conçue à partir d’une évaluation heuristique, testée avec de vrais camarades, reconstruite selon leurs retours, et auditée pour l’accessibilité. En ligne sur Netlify.',
 c2s:'Film d’animation · 2 min 56 s + clip stop-motion',c2p:'Un projet d’animation d’équipe avec le Yari Collective — de petites conversations devenues de vrais souvenirs, du travail d’équipe et un film terminé. Regardez l’animation dessinée à la main à l’intérieur, plus un clip stop-motion que j’ai créé pendant les sessions d’animation.',
@@ -793,7 +881,7 @@ go4k:'Chapitre 04 · Posséder',go4:'Vers mon propre studio créatif',go4t:'Le c
 go5k:'Chapitre 05 · Étudier',go5:'Progression MPAD vers 2029',go5t:'Continuer à progresser en Media Production and Design à Carleton, sur la route de la promotion 2029 — et traiter chaque projet de cours comme une pièce de portfolio. Garder aussi le français affûté : DELF réussi, les deux langues utilisées chaque jour, un vrai avantage à Ottawa.',go5g:'MPAD Carleton · Promotion 2029 · Bilingue',
 go6k:'Chapitre 06 · Vivre',go6:'Football, explorateur, nature',go6t:'Garder l’homme en forme, pas seulement le CV : poursuivre le rêve du football sous la forme qu’il prendra, explorer de nouveaux lieux comme j’ai exploré de nouvelles villes, et laisser la nature me remettre la tête en place. Batterie, discipline, cœur — toujours me demander comment les hommes devraient vivre, et vivre la réponse.',go6g:'Rêve de football · Explorateur · Nature · Batterie',
 goQ:'« Encore étudiant. Encore en train de construire. Mais maintenant, avec une direction. »',goEnd:'Vous construisez quelque chose en 2027 — une marque, un film, une interface, une séance photo ? S’il faut un créatif bilingue qui travaille devant et derrière la caméra, parlons-en.',goBtn:'Démarrer la conversation',
-ctE:'10 — Contact',ct:'Créons <em>quelque chose d’inoubliable</em>',ctt:'Un projet, une collaboration, un stage, ou simplement une idée qui ne vous lâche pas — ma boîte courriel est ouverte, en français ou en anglais.',emailMe:'M’écrire ↗',foot:'Ottawa · EN / FR',top:'Retour en haut ↑',close:'Fermer',visit:'Visiter le site ↗',play:'Jouer sur itch.io ↗',
+fbE:'10 — Avis',fb:'Notez le <em>portfolio</em>',fbP:'Vous avez vu le travail ? Laissez vos étoiles, une note sur 10 et un petit commentaire. Je lis chacun d’eux — envoyez-le par courriel pour qu’il me parvienne.',fbStars:'Vos étoiles',fbScore:'Votre note sur 10',fbName:'Votre nom (optionnel)',fbNamePh:'ex. Alex',fbComment:'Un petit commentaire',fbCommentPh:'Qu’est-ce que vous avez aimé ? Qu’est-ce que je devrais améliorer ?',fbSubmit:'Laisser mon avis',fbAvgStarsL:'Moyenne étoiles',fbAvgScoreL:'Moyenne / 10',fbCountL:'Avis ici',fbRecent:'Commentaires récents',fbEmpty:'Soyez le premier à laisser un avis — vos étoiles et votre commentaire apparaîtront ici.',fbNote:'Votre note et votre commentaire apparaissent ici, sur cet appareil, pendant votre visite. Touchez « L’envoyer à Adiman » après avoir publié pour qu’il reçoive vraiment le vôtre.',fbThanks:'Merci pour l’amour ! Maintenant, envoyez-le pour qu’Adiman le reçoive :',fbEmail:'L’envoyer à Adiman par courriel ↗',fbErr:'Choisissez d’abord vos étoiles — touchez de 1 à 5.',fbAnon:'Anonyme',ctE:'11 — Contact',ct:'Créons <em>quelque chose d’inoubliable</em>',ctt:'Un projet, une collaboration, un stage, ou simplement une idée qui ne vous lâche pas — ma boîte courriel est ouverte, en français ou en anglais.',emailMe:'M’écrire ↗',foot:'Ottawa · EN / FR',top:'Retour en haut ↑',close:'Fermer',visit:'Visiter le site ↗',play:'Jouer sur itch.io ↗',
 mq:['Design UI/UX','Communication visuelle','Production vidéo','Récit interactif','HTML/CSS','JavaScript','Python','EN / FR'],
 cur:{Open:'Ouvrir',View:'Voir',Mail:'Écrire',Top:'Haut',Watch:'Regarder',Follow:'Suivre'}}};
 
@@ -828,6 +916,7 @@ function apply(){
  var t=T[L];
  document.documentElement.lang=L;
  $$('[data-i18n]').forEach(function(e){var k=e.getAttribute('data-i18n');if(t[k]!=null)e.innerHTML=t[k]});
+ $$('[data-i18n-ph]').forEach(function(e){var k=e.getAttribute('data-i18n-ph');if(t[k]!=null)e.setAttribute('placeholder',t[k])});
  $$('.close').forEach(function(e){e.textContent=t.close});
  var half='<div class="half">'+t.mq.concat(t.mq).map(function(s){return '<span>'+s+'</span>'}).join('')+'</div>';
  $('#mtrack').innerHTML=half+half;measure();
@@ -976,7 +1065,7 @@ $('#lang').addEventListener('click',function(){
  var y=scrollY;
  if(ctx)ctx.revert();
  track.classList.remove('hz');
- apply();build();
+ apply();build();fbRender();
  if(window.ScrollTrigger)window.ScrollTrigger.refresh();
  if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo(0,y);
 });
@@ -1160,6 +1249,99 @@ document.addEventListener('keydown',function(e){
  if(e.key==='Escape'&&topBar&&topBar.classList.contains('open')){closeMenu();burger.focus()}
 });
 addEventListener('resize',function(){if(innerWidth>=900)closeMenu()});
+
+
+/* ---------- feedback: stars + score /10 + comments (this visit) + email to Adiman ---------- */
+var fbItems=[],fbStarsVal=0,fbLast=null;
+function fbFmt(n){var v=n.toFixed(1);return L==='fr'?v.replace('.',','):v}
+function fbMailHref(it){
+ var subj='Portfolio feedback — '+it.stars+'/5 stars, '+it.score+'/10';
+ var body=(L==='fr'?'Nom : ':'Name: ')+(it.name||T[L].fbAnon)+'\n'
+  +(L==='fr'?'Étoiles : ':'Stars: ')+it.stars+'/5\n'
+  +(L==='fr'?'Note : ':'Score: ')+it.score+'/10\n\n'
+  +(L==='fr'?'Commentaire :':'Comment:')+'\n'+(it.comment||'—');
+ return 'mailto:oulaiadimandjou@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+}
+function fbPaintStars(n){
+ $$('.fb-star').forEach(function(b){
+  var v=+b.getAttribute('data-star');
+  b.classList.toggle('on',v<=n);
+  b.setAttribute('aria-pressed',v===fbStarsVal?'true':'false');
+  b.setAttribute('aria-label',v+(L==='fr'?(v>1?' étoiles':' étoile'):(v>1?' stars':' star')));
+ });
+}
+function fbRender(){
+ var list=$('#fbList');if(!list)return;
+ fbPaintStars(fbStarsVal);
+ var n=fbItems.length;
+ $('#fbCount').textContent=n;
+ if(n){
+  var as=fbItems.reduce(function(a,i){return a+i.stars},0)/n;
+  var ac=fbItems.reduce(function(a,i){return a+i.score},0)/n;
+  $('#fbAvgStars').textContent=fbFmt(as);
+  $('#fbAvgScore').textContent=fbFmt(ac);
+  $('#fbAvgFill').style.width=(as/5*100)+'%';
+ }else{
+  $('#fbAvgStars').textContent='—';$('#fbAvgScore').textContent='—';
+  $('#fbAvgFill').style.width='0';
+ }
+ $('#fbEmpty').style.display=n?'none':'';
+ list.innerHTML='';
+ fbItems.slice(0,6).forEach(function(it){
+  var li=document.createElement('li'),meta=document.createElement('div');
+  meta.className='fb-meta';
+  var nm=document.createElement('b');nm.textContent=it.name||T[L].fbAnon;
+  var st=document.createElement('span');st.className='fb-st';
+  st.textContent='★★★★★'.slice(0,it.stars)+'☆☆☆☆☆'.slice(0,5-it.stars);
+  st.setAttribute('aria-label',it.stars+'/5');
+  var sc=document.createElement('span');sc.className='fb-sc';sc.textContent=it.score+' / 10';
+  var tm=document.createElement('time');
+  tm.textContent=new Date(it.ts).toLocaleDateString(L==='fr'?'fr-CA':'en-CA',{month:'short',day:'numeric',year:'numeric'});
+  meta.appendChild(nm);meta.appendChild(st);meta.appendChild(sc);meta.appendChild(tm);
+  li.appendChild(meta);
+  if(it.comment){var p=document.createElement('p');p.textContent=it.comment;li.appendChild(p);}
+  list.appendChild(li);
+ });
+ if(fbLast)$('#fbMail').setAttribute('href',fbMailHref(fbLast));
+}
+(function(){
+ var form=$('#fbForm');if(!form)return;
+ var range=$('#fbScore'),num=$('#fbScoreNum'),big=$('#fbScoreBig'),err=$('#fbErr');
+ $$('.fb-star').forEach(function(b){
+  var v=+b.getAttribute('data-star');
+  b.addEventListener('click',function(){fbStarsVal=v;err.hidden=true;fbPaintStars(v);});
+  b.addEventListener('pointerenter',function(){fbPaintStars(v);});
+  b.addEventListener('pointerleave',function(){fbPaintStars(fbStarsVal);});
+  b.addEventListener('focus',function(){fbPaintStars(v);});
+  b.addEventListener('blur',function(){fbPaintStars(fbStarsVal);});
+ });
+ function setScore(v,src){
+  v=Math.max(0,Math.min(10,Math.round(+v||0)));
+  if(src!==range)range.value=v;
+  if(src!==num)num.value=v;
+  big.textContent=v;
+ }
+ range.addEventListener('input',function(){setScore(range.value,range);});
+ num.addEventListener('input',function(){setScore(num.value,num);});
+ num.addEventListener('change',function(){setScore(num.value);});
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!fbStarsVal){
+   err.textContent=T[L].fbErr;err.hidden=false;
+   var first=$('.fb-star');if(first)first.focus();
+   return;
+  }
+  err.hidden=true;
+  var it={name:$('#fbName').value.trim(),stars:fbStarsVal,score:+range.value,
+          comment:$('#fbComment').value.trim(),ts:Date.now()};
+  fbItems.unshift(it);fbLast=it;
+  fbRender();
+  var ok=$('#fbSuccess');ok.hidden=false;
+  $('#fbMail').setAttribute('href',fbMailHref(it));
+  ok.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});
+ });
+ fbRender();
+})();
 
 /* ---------- curtain wipe anchors ---------- */
 $$('a[href^="#"]').forEach(function(a){
