@@ -338,6 +338,8 @@ body{background:#fff;color:#111;padding:0}
 .fb-success{border:1px solid rgba(201,168,106,.45);background:rgba(201,168,106,.1);padding:1.1rem 1.2rem;display:grid;gap:.9rem;justify-items:start}
 .fb-success[hidden],.fb-err[hidden]{display:none}
 .fb-note{color:var(--mute);font-size:.9rem;line-height:1.7}
+.fb-owner{font-size:.78rem;line-height:1.6;opacity:.72;border-top:1px solid var(--line);padding-top:.9rem}
+.fb-success a[hidden]{display:none}
 .fb-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(201,168,106,.2);background:var(--gold-grad-soft);border-radius:3px;overflow:hidden;margin-bottom:1.2rem}
 .fb-stats>div{padding:1.2rem 1rem;border:.5px solid var(--line)}
 .fb-stats b{display:block;font:400 clamp(2.2rem,5vw,3.4rem)/1 var(--disp);background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -699,7 +701,7 @@ em{letter-spacing:.008em}
 
 <section id="feedback" class="sec">
 <div class="sec-head"><div><p class="eyebrow" data-i18n="fbE">10 — Feedback</p><h2 class="split" data-i18n="fb">Rate the <em>portfolio</em></h2></div>
-<p data-i18n="fbP">Seen the work? Leave your stars, a score out of 10, and a lil comment. I read every one — send it by email so it reaches me.</p></div>
+<p data-i18n="fbP">Seen the work? Leave your stars, a score out of 10, and a lil comment. I read every one — posting sends it straight to my inbox.</p></div>
 <div class="fb-grid">
 <form id="fbForm" class="fb-form" novalidate>
 <fieldset class="fb-field"><legend data-i18n="fbStars">Your stars</legend>
@@ -723,10 +725,11 @@ em{letter-spacing:.008em}
 <p class="fb-err" id="fbErr" role="alert" hidden></p>
 <button class="btn solid fb-submit" type="submit" data-i18n="fbSubmit">Leave my feedback</button>
 <div class="fb-success" id="fbSuccess" hidden aria-live="polite">
-<p data-i18n="fbThanks">Thanks for the love! Now send it so Adiman receives it:</p>
-<a class="btn solid" id="fbMail" href="mailto:oulaiadimandjou@gmail.com"><span data-i18n="fbEmail">Email it to Adiman ↗</span></a>
+<p id="fbSuccessMsg" data-i18n="fbThanks">Thanks for the love! Sending it to Adiman…</p>
+<a class="btn solid" id="fbMail" href="mailto:oulaiadimandjou@gmail.com" hidden><span data-i18n="fbEmail">Email it to Adiman ↗</span></a>
 </div>
-<p class="fb-note" data-i18n="fbNote">Comment as much as you like — sending the exact same feedback again won't add a duplicate. Your rating and comment appear here on this device during your visit. Tap “Email it to Adiman” after posting so he actually receives yours.</p>
+<p class="fb-note" data-i18n="fbNote">Comment as much as you like — sending the exact same feedback again won't add a duplicate or notify Adiman twice. Your rating and comment appear here on this device during your visit, and Adiman gets an email notification for each new comment.</p>
+<p class="fb-note fb-owner" data-i18n="fbOwner">Note for Adiman: the very first notification triggers a one-time FormSubmit activation email — click “Activate Form” in that email, then every new comment lands in your inbox automatically.</p>
 </form>
 <div class="fb-side">
 <div class="fb-stats">
@@ -825,7 +828,7 @@ go4k:'Chapter 04 · Own it',go4:'Toward my own creative studio',go4t:'The busine
 go5k:'Chapter 05 · Study',go5:'MPAD progress toward 2029',go5t:'Keep progressing through Media Production and Design at Carleton, on the road to the Class of 2029 — and treat every course project as a portfolio piece. Keep the French sharp, too: DELF passed, both languages used daily, a real advantage in Ottawa.',go5g:'Carleton MPAD · Class of 2029 · Bilingual',
 go6k:'Chapter 06 · Live',go6:'Football, explorer, nature',go6t:'Keep the man in shape, not just the résumé: chase the football dream in whatever form it takes, explore new places the way I’ve explored new cities, and let nature reset my head. Drums, discipline, heart — still asking how men should be living, and living the answer.',go6g:'Football dream · Explorer · Nature · Drums',
 goQ:'“Still a student. Still building. But now, building with direction.”',goEnd:'Building something in 2027 — a brand, a film, an interface, a shoot? If it needs a bilingual creative who works in front of and behind the camera, let’s talk.',goBtn:'Start the conversation',
-fbE:'10 — Feedback',fb:'Rate the <em>portfolio</em>',fbP:'Seen the work? Leave your stars, a score out of 10, and a lil comment. I read every one — send it by email so it reaches me.',fbStars:'Your stars',fbScore:'Your score out of 10',fbName:'Your name (optional)',fbNamePh:'e.g. Alex',fbComment:'A lil comment',fbCommentPh:'What did you like? What should I improve?',fbSubmit:'Leave my feedback',fbAvgStarsL:'Average stars',fbAvgScoreL:'Average / 10',fbCountL:'Ratings here',fbRecent:'Recent comments',fbEmpty:'Be the first to leave feedback — your stars and comment will appear here.',fbNote:'Comment as much as you like — sending the exact same feedback again will not add a duplicate. Your rating and comment appear here on this device during your visit. Tap “Email it to Adiman” after posting so he actually receives yours.',fbThanks:'Thanks for the love! Now send it so Adiman receives it:',fbEmail:'Email it to Adiman ↗',fbErr:'Pick your stars first — tap 1 to 5.',fbAnon:'Anonymous',ctE:'11 — Contact',ct:"Let's create <em>something unforgettable</em>",ctt:"A project, a collaboration, an internship, or just an idea you can't shake — my inbox is open, in English or French.",emailMe:'Email me ↗',foot:'Ottawa · EN / FR',top:'Back to top ↑',close:'Close',visit:'Visit live site ↗',play:'Play on itch.io ↗',
+fbE:'10 — Feedback',fb:'Rate the <em>portfolio</em>',fbP:'Seen the work? Leave your stars, a score out of 10, and a lil comment. I read every one — posting sends it straight to my inbox.',fbStars:'Your stars',fbScore:'Your score out of 10',fbName:'Your name (optional)',fbNamePh:'e.g. Alex',fbComment:'A lil comment',fbCommentPh:'What did you like? What should I improve?',fbSubmit:'Leave my feedback',fbAvgStarsL:'Average stars',fbAvgScoreL:'Average / 10',fbCountL:'Ratings here',fbRecent:'Recent comments',fbEmpty:'Be the first to leave feedback — your stars and comment will appear here.',fbNote:'Comment as much as you like — sending the exact same feedback again will not add a duplicate or notify Adiman twice. Your rating and comment appear here on this device during your visit, and Adiman gets an email notification for each new comment.',fbOwner:'Note for Adiman: the very first notification triggers a one-time FormSubmit activation email — click “Activate Form” in that email, then every new comment lands in your inbox automatically.',fbThanks:'Thanks for the love! Sending it to Adiman…',fbSent:'Thanks for the love — Adiman just got an email notification with your feedback.',fbFail:'Thanks for the love! The automatic notification didn’t go through — tap below to email it to Adiman instead:',fbDupeMsg:'You already sent that exact feedback — it’s counted once, and Adiman won’t be notified twice. Change anything to send a new comment.',fbEmail:'Email it to Adiman ↗',fbErr:'Pick your stars first — tap 1 to 5.',fbAnon:'Anonymous',ctE:'11 — Contact',ct:"Let's create <em>something unforgettable</em>",ctt:"A project, a collaboration, an internship, or just an idea you can't shake — my inbox is open, in English or French.",emailMe:'Email me ↗',foot:'Ottawa · EN / FR',top:'Back to top ↑',close:'Close',visit:'Visit live site ↗',play:'Play on itch.io ↗',
 mq:['UI/UX design','Visual communication','Video production','Interactive storytelling','HTML/CSS','JavaScript','Python','EN / FR'],
 cur:{Open:'Open',View:'View',Mail:'Mail',Top:'Top',Watch:'Watch',Follow:'Follow'}},
 fr:{n1:'Projets',n2:'Services',n3:'Méthode',n4:'À propos',n5:'Galerie',n6:'Contact',n7:'CV',n8:'Vie',n9:'Séances',n10:'Objectifs',n11:'Avis',ctaTop:'Démarrer un projet',open:'Ouvert aux projets et collaborations',kick:'Ottawa, Canada',kick2:'Université Carleton · Promotion 2029',tag:'Des interfaces et des histoires qu’on n’oublie pas.',hp:'Je suis Adiman Djou Oulai, étudiant en Media Production and Design (MPAD), passionné par les interfaces centrées sur l’utilisateur et les expériences visuelles engageantes — web, vidéo et récit interactif, en anglais et en français.',b1:'Voir mes projets',b2:'Démarrer une conversation',sc:'Défiler',
@@ -882,7 +885,7 @@ go4k:'Chapitre 04 · Posséder',go4:'Vers mon propre studio créatif',go4t:'Le c
 go5k:'Chapitre 05 · Étudier',go5:'Progression MPAD vers 2029',go5t:'Continuer à progresser en Media Production and Design à Carleton, sur la route de la promotion 2029 — et traiter chaque projet de cours comme une pièce de portfolio. Garder aussi le français affûté : DELF réussi, les deux langues utilisées chaque jour, un vrai avantage à Ottawa.',go5g:'MPAD Carleton · Promotion 2029 · Bilingue',
 go6k:'Chapitre 06 · Vivre',go6:'Football, explorateur, nature',go6t:'Garder l’homme en forme, pas seulement le CV : poursuivre le rêve du football sous la forme qu’il prendra, explorer de nouveaux lieux comme j’ai exploré de nouvelles villes, et laisser la nature me remettre la tête en place. Batterie, discipline, cœur — toujours me demander comment les hommes devraient vivre, et vivre la réponse.',go6g:'Rêve de football · Explorateur · Nature · Batterie',
 goQ:'« Encore étudiant. Encore en train de construire. Mais maintenant, avec une direction. »',goEnd:'Vous construisez quelque chose en 2027 — une marque, un film, une interface, une séance photo ? S’il faut un créatif bilingue qui travaille devant et derrière la caméra, parlons-en.',goBtn:'Démarrer la conversation',
-fbE:'10 — Avis',fb:'Notez le <em>portfolio</em>',fbP:'Vous avez vu le travail ? Laissez vos étoiles, une note sur 10 et un petit commentaire. Je lis chacun d’eux — envoyez-le par courriel pour qu’il me parvienne.',fbStars:'Vos étoiles',fbScore:'Votre note sur 10',fbName:'Votre nom (optionnel)',fbNamePh:'ex. Alex',fbComment:'Un petit commentaire',fbCommentPh:'Qu’est-ce que vous avez aimé ? Qu’est-ce que je devrais améliorer ?',fbSubmit:'Laisser mon avis',fbAvgStarsL:'Moyenne étoiles',fbAvgScoreL:'Moyenne / 10',fbCountL:'Avis ici',fbRecent:'Commentaires récents',fbEmpty:'Soyez le premier à laisser un avis — vos étoiles et votre commentaire apparaîtront ici.',fbNote:'Commentez autant que vous voulez — renvoyer exactement le même avis n’ajoutera pas de doublon. Votre note et votre commentaire apparaissent ici, sur cet appareil, pendant votre visite. Touchez « L’envoyer à Adiman » après avoir publié pour qu’il reçoive vraiment le vôtre.',fbThanks:'Merci pour l’amour ! Maintenant, envoyez-le pour qu’Adiman le reçoive :',fbEmail:'L’envoyer à Adiman par courriel ↗',fbErr:'Choisissez d’abord vos étoiles — touchez de 1 à 5.',fbAnon:'Anonyme',ctE:'11 — Contact',ct:'Créons <em>quelque chose d’inoubliable</em>',ctt:'Un projet, une collaboration, un stage, ou simplement une idée qui ne vous lâche pas — ma boîte courriel est ouverte, en français ou en anglais.',emailMe:'M’écrire ↗',foot:'Ottawa · EN / FR',top:'Retour en haut ↑',close:'Fermer',visit:'Visiter le site ↗',play:'Jouer sur itch.io ↗',
+fbE:'10 — Avis',fb:'Notez le <em>portfolio</em>',fbP:'Vous avez vu le travail ? Laissez vos étoiles, une note sur 10 et un petit commentaire. Je lis chacun d’eux — le publier l’envoie directement dans ma boîte courriel.',fbStars:'Vos étoiles',fbScore:'Votre note sur 10',fbName:'Votre nom (optionnel)',fbNamePh:'ex. Alex',fbComment:'Un petit commentaire',fbCommentPh:'Qu’est-ce que vous avez aimé ? Qu’est-ce que je devrais améliorer ?',fbSubmit:'Laisser mon avis',fbAvgStarsL:'Moyenne étoiles',fbAvgScoreL:'Moyenne / 10',fbCountL:'Avis ici',fbRecent:'Commentaires récents',fbEmpty:'Soyez le premier à laisser un avis — vos étoiles et votre commentaire apparaîtront ici.',fbNote:'Commentez autant que vous voulez — renvoyer exactement le même avis n’ajoutera pas de doublon et ne préviendra pas Adiman deux fois. Votre note et votre commentaire apparaissent ici, sur cet appareil, pendant votre visite, et Adiman reçoit une notification par courriel pour chaque nouveau commentaire.',fbOwner:'Note pour Adiman : la toute première notification déclenche un courriel d’activation FormSubmit unique — cliquez sur « Activate Form » dans ce courriel, ensuite chaque nouveau commentaire arrivera automatiquement dans votre boîte.',fbThanks:'Merci pour l’amour ! Envoi à Adiman en cours…',fbSent:'Merci pour l’amour — Adiman vient de recevoir une notification par courriel avec votre avis.',fbFail:'Merci pour l’amour ! La notification automatique n’est pas passée — touchez ci-dessous pour l’envoyer à Adiman par courriel :',fbDupeMsg:'Vous avez déjà envoyé exactement cet avis — il compte une seule fois, et Adiman ne sera pas prévenu deux fois. Changez quelque chose pour envoyer un nouveau commentaire.',fbEmail:'L’envoyer à Adiman par courriel ↗',fbErr:'Choisissez d’abord vos étoiles — touchez de 1 à 5.',fbAnon:'Anonyme',ctE:'11 — Contact',ct:'Créons <em>quelque chose d’inoubliable</em>',ctt:'Un projet, une collaboration, un stage, ou simplement une idée qui ne vous lâche pas — ma boîte courriel est ouverte, en français ou en anglais.',emailMe:'M’écrire ↗',foot:'Ottawa · EN / FR',top:'Retour en haut ↑',close:'Fermer',visit:'Visiter le site ↗',play:'Jouer sur itch.io ↗',
 mq:['Design UI/UX','Communication visuelle','Production vidéo','Récit interactif','HTML/CSS','JavaScript','Python','EN / FR'],
 cur:{Open:'Ouvrir',View:'Voir',Mail:'Écrire',Top:'Haut',Watch:'Regarder',Follow:'Suivre'}}};
 
@@ -1252,8 +1255,16 @@ document.addEventListener('keydown',function(e){
 addEventListener('resize',function(){if(innerWidth>=900)closeMenu()});
 
 
-/* ---------- feedback: stars + score /10 + comments (this visit) + email to Adiman ---------- */
-var fbItems=[],fbStarsVal=0,fbLast=null,fbLocked=false;
+/* ---------- feedback: stars + score /10 + comments (this visit) ----------
+   Notification: on a new (non-duplicate) comment, the feedback is POSTed
+   in the background to FormSubmit's AJAX endpoint, which emails Adiman —
+   no backend and no account needed on this static site.
+   IMPORTANT for Adiman: the very first submission triggers a one-time
+   FormSubmit activation email to oulaiadimandjou@gmail.com. Click
+   "Activate Form" in that email; until then FormSubmit will not deliver,
+   so an activation response is treated as a failure below and the
+   visitor is shown the mailto fallback instead. */
+var fbItems=[],fbStarsVal=0,fbLast=null,fbLocked=false,fbNotify='',fbNotifySeq=0;
 function fbNorm(v){return String(v||'').trim().replace(/\s+/g,' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function fbDupeKey(it){return fbNorm(it.name)+'|'+it.stars+'|'+it.score+'|'+fbNorm(it.comment)}
 function fbSame(a,b){return fbNorm(a.name)===fbNorm(b.name)&&fbNorm(a.comment)===fbNorm(b.comment)&&a.stars===b.stars&&a.score===b.score}
@@ -1264,12 +1275,48 @@ function fbSame(a,b){return fbNorm(a.name)===fbNorm(b.name)&&fbNorm(a.comment)==
 function fbDedupe(items){var seen={},out=[];items.forEach(function(it){var k=fbDupeKey(it);if(seen[k])return;seen[k]=1;out.push(it)});return out}
 function fbFmt(n){var v=n.toFixed(1);return L==='fr'?v.replace('.',','):v}
 function fbMailHref(it){
- var subj='Portfolio feedback — '+it.stars+'/5 stars, '+it.score+'/10';
+ var subj='New portfolio feedback — '+it.stars+' stars, '+it.score+'/10';
  var body=(L==='fr'?'Nom : ':'Name: ')+(it.name||T[L].fbAnon)+'\n'
   +(L==='fr'?'Étoiles : ':'Stars: ')+it.stars+'/5\n'
   +(L==='fr'?'Note : ':'Score: ')+it.score+'/10\n\n'
   +(L==='fr'?'Commentaire :':'Comment:')+'\n'+(it.comment||'—');
  return 'mailto:oulaiadimandjou@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+}
+/* Email Adiman in the background via FormSubmit. Only ever called for a
+   new comment — exact duplicates never re-notify. On any failure
+   (offline, timeout, or the one-time activation still pending) the
+   mailto fallback button is revealed so the feedback can still reach him. */
+function fbNotifyAdiman(it){
+ var seq=++fbNotifySeq;
+ fbNotify='sending';fbRender();
+ function fail(){if(seq!==fbNotifySeq)return;fbNotify='failed';fbRender();var ok=$('#fbSuccess');if(ok)ok.hidden=false;}
+ if(!window.fetch){fail();return;}
+ var ctrl=window.AbortController?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort()},12000):null;
+ var opts={method:'POST',
+  headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify({
+   name:it.name||'Anonymous',
+   stars:it.stars+' / 5',
+   score:it.score+' / 10',
+   comment:it.comment||'—',
+   _subject:'New portfolio feedback — '+it.stars+' stars, '+it.score+'/10',
+   _template:'table',_captcha:'false',_honey:''
+  })};
+ if(ctrl)opts.signal=ctrl.signal;
+ fetch('https://formsubmit.co/ajax/oulaiadimandjou@gmail.com',opts)
+ .then(function(res){
+  if(timer)clearTimeout(timer);
+  if(!res.ok)throw new Error('notify failed');
+  return res.json().catch(function(){return{}});
+ })
+ .then(function(data){
+  if(seq!==fbNotifySeq)return;
+  var msg=String((data&&data.message)||'');
+  if((data&&(data.success===false||data.success==='false'))||/activ/i.test(msg))throw new Error('notify pending activation');
+  fbNotify='sent';fbRender();
+ })
+ .catch(function(){if(timer)clearTimeout(timer);fail();});
 }
 function fbPaintStars(n){
  $$('.fb-star').forEach(function(b){
@@ -1312,7 +1359,10 @@ function fbRender(){
   if(it.comment){var p=document.createElement('p');p.textContent=it.comment;li.appendChild(p);}
   list.appendChild(li);
  });
- if(fbLast)$('#fbMail').setAttribute('href',fbMailHref(fbLast));
+ var mail=$('#fbMail'),smsg=$('#fbSuccessMsg');
+ if(fbLast&&mail)mail.setAttribute('href',fbMailHref(fbLast));
+ if(smsg)smsg.textContent=fbNotify==='sent'?T[L].fbSent:fbNotify==='failed'?T[L].fbFail:fbNotify==='dupe'?T[L].fbDupeMsg:T[L].fbThanks;
+ if(mail)mail.hidden=fbNotify!=='failed';
 }
 (function(){
  var form=$('#fbForm');if(!form)return;
@@ -1354,13 +1404,14 @@ function fbRender(){
   var dupe=null;
   fbItems.forEach(function(x){if(!dupe&&fbSame(x,it))dupe=x});
   if(dupe){
-   fbLast=dupe;
+   /* Exact repeat: counted once, and Adiman is not notified again. */
+   fbLast=dupe;fbNotify='dupe';fbNotifySeq++;
   }else{
    fbItems.unshift(it);fbLast=it;
   }
   fbRender();
   var ok=$('#fbSuccess');ok.hidden=false;
-  $('#fbMail').setAttribute('href',fbMailHref(fbLast));
+  if(!dupe)fbNotifyAdiman(it);
   ok.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});
  });
  fbRender();
